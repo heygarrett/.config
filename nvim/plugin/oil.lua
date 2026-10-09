@@ -31,10 +31,6 @@ oil().setup({
 	},
 })
 
-vim.api.nvim_create_user_command("Ex", function()
-	oil().open()
-end, { desc = "open file browser" })
-
 vim.keymap.set("n", "<leader>-", function()
 	oil().open()
 end, { desc = "open file browser" })
