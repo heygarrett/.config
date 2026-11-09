@@ -31,7 +31,6 @@ return {
 		}))
 
 		if not closest_config then
-			on_dir(vim.uv.cwd())
 			return
 		end
 

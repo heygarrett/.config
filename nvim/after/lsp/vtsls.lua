@@ -15,6 +15,7 @@ return {
 		}))
 
 		if not closest_config then
+			on_dir(vim.uv.cwd())
 			return
 		end
 
@@ -22,6 +23,9 @@ return {
 		if vim.regex("^[jt]sconfig"):match_str(config_basename) then
 			on_dir(vim.fs.dirname(closest_config))
 		end
+	end,
+	on_attach = function(client)
+		client.server_capabilities.documentFormattingProvider = false
 	end,
 	---@type lspconfig.settings.vtsls
 	settings = {
