@@ -97,6 +97,9 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 
+		local relevant_linters = get_linters(filetype_event_opts.buf)
+		table.insert(relevant_linters, "editorconfig-checker")
+
 		vim.api.nvim_create_autocmd({
 			"BufWinEnter",
 			"BufWritePost",
@@ -106,9 +109,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			desc = "nvim-lint",
 			group = group,
 			buf = filetype_event_opts.buf,
-			callback = function(lint_event_opts)
-				local relevant_linters = get_linters(lint_event_opts.buf)
-				table.insert(relevant_linters, "editorconfig-checker")
+			callback = function()
 				nvim_lint().try_lint(relevant_linters, { ignore_errors = true })
 			end,
 		})
