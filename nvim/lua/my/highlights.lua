@@ -65,7 +65,7 @@ vim.api.nvim_set_hl(0, "@punctuation", { link = "Symbol" })
 vim.api.nvim_set_hl(0, "@operator", { link = "Symbol" })
 
 -- HTML
-vim.api.nvim_set_hl(0, "@none.html", { fg = "NvimLightBlue" })
+vim.api.nvim_set_hl(0, "@spell.html", { fg = "NvimLightBlue" })
 
 -- fish
 vim.api.nvim_set_hl(0, "@function.call.fish", { italic = true, fg = "NvimLightCyan" })
