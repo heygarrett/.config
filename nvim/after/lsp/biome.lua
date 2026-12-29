@@ -1,7 +1,7 @@
 ---@type vim.lsp.Config
 return {
 	root_dir = function(bufnr, on_dir)
-		local _, closest_config = next(vim.fs.find(function(name)
+		local _, closest_config = next((vim.fs.find(function(name)
 			return vim.tbl_contains({
 				"biome.json",
 				"deno.json",
@@ -18,7 +18,7 @@ return {
 			upward = true,
 			limit = 1,
 			type = "file",
-		}))
+		})))
 
 		if not closest_config then
 			on_dir(vim.uv.cwd())

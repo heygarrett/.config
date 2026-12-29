@@ -1,7 +1,7 @@
 ---@type vim.lsp.Config
 return {
 	root_dir = function(bufnr, on_dir)
-		local _, closest_config = next(vim.fs.find({
+		local _, closest_config = next((vim.fs.find({
 			"deno.json",
 			"deno.jsonc",
 			"deno.lock",
@@ -12,7 +12,7 @@ return {
 			upward = true,
 			limit = 1,
 			type = "file",
-		}))
+		})))
 
 		if not closest_config then
 			on_dir(vim.uv.cwd())

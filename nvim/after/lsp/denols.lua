@@ -17,7 +17,7 @@ return {
 		"yaml",
 	},
 	root_dir = function(bufnr, on_dir)
-		local _, closest_config = next(vim.fs.find({
+		local _, closest_config = next((vim.fs.find({
 			"deno.json",
 			"deno.jsonc",
 			"deno.lock",
@@ -28,7 +28,7 @@ return {
 			upward = true,
 			limit = 1,
 			type = "file",
-		}))
+		})))
 
 		if not closest_config then
 			return

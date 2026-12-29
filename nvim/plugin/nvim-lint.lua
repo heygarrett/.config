@@ -20,12 +20,12 @@ end
 ---@param _ integer
 ---@return string?
 local commitlint = function(_)
-	local config_exists = next(vim.fs.find(function(name)
+	local config_exists = next((vim.fs.find(function(name)
 		return name:match("commitlint") ~= nil
 	end, {
 		upward = true,
 		limit = 1,
-	}))
+	})))
 
 	return config_exists and "commitlint"
 end
@@ -33,13 +33,13 @@ end
 ---@param bufnr integer
 ---@return string
 local markuplint = function(bufnr)
-	local config_exists = next(vim.fs.find(function(name)
+	local config_exists = next((vim.fs.find(function(name)
 		return name:match("markuplint") ~= nil
 	end, {
 		path = vim.api.nvim_buf_get_name(bufnr),
 		upward = true,
 		limit = 1,
-	}))
+	})))
 
 	if not config_exists then
 		nvim_lint().linters.markuplint.args = {
